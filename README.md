@@ -1,0 +1,21 @@
+# map-data
+
+Roads of Alberta, British Columbia and Saskatchewan as small files, one per 0.5 x 0.5 degree cell, made from open government data.
+
+- `index.json`: the cells that exist. `roads/<x>_<y>.json`: x = floor(longitude / 0.5), y = floor(latitude / 0.5).
+- Cell file: `{"v":1,"n":[names],"r":[[name, other name, kind, x0, y0, dx, dy, ...], ...]}`. Coordinates are degrees x 100000,
+  then differences. Kind: 1 highway, 2 paved, 3 gravel, 4 minor / lease / resource road. A road belongs to the cell of its first point.
+- Lines are simplified (3 m), and loose road ends within 25 m of another road are tied to it.
+- `build/`: the scripts that made the files. Data state: December 2026.
+
+**No guarantee.** Roads can be missing, closed, private or wrong. Not for safety decisions, permits or load limits.
+
+## Sources and licences
+
+- Contains information licensed under the [Open Government Licence - Alberta](https://open.alberta.ca/licence): Access and Facility Roads.
+- Contains information licensed under the [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada):
+  National Road Network (British Columbia), Statistics Canada; ROADSEG, OTHERROAD, RURALROAD, Ministry of Highways, Government of Saskatchewan.
+- Contains information licensed under the [Open Government Licence - British Columbia](https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61):
+  Forest Tenure Road Segment Lines; Energy Regulator Road Segment Permits.
+
+None of these governments endorses this work.
