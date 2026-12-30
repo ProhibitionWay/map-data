@@ -6,6 +6,7 @@ Roads of Alberta, British Columbia and Saskatchewan as small files, one per 0.5 
 - Cell file: `{"v":1,"n":[names],"r":[[name, other name, kind, x0, y0, dx, dy, ...], ...]}`. Coordinates are degrees x 100000,
   then differences. Kind: 1 highway, 2 paved, 3 gravel, 4 minor / lease / resource road. A road belongs to the cell of its first point.
 - Lines are simplified (3 m), and loose road ends within 25 m of another road are tied to it.
+- `provinces.json`: map pictures of whole provinces (release files, PMTiles, zoom 0-14), with their road cells and rough outlines.
 - `build/`: the scripts that made the files. Data state: December 2026.
 
 **No guarantee.** Roads can be missing, closed, private or wrong. Not for safety decisions, permits or load limits.
@@ -18,4 +19,7 @@ Roads of Alberta, British Columbia and Saskatchewan as small files, one per 0.5 
 - Contains information licensed under the [Open Government Licence - British Columbia](https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61):
   Forest Tenure Road Segment Lines; Energy Regulator Road Segment Permits.
 
-None of these governments endorses this work.
+- The province map pictures (release files) are extracts of the [Protomaps](https://protomaps.com) basemap:
+  © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+None of these governments or projects endorses this work.
