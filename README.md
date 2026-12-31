@@ -14,6 +14,8 @@ Roads of Alberta, British Columbia and Saskatchewan as small files, one per 0.5 
 - `nicknames.json`: second names of roads (what people call them) next to the legal name, for the Grande Prairie, Peace River and Edson areas and Northeast BC:
   `road` legal name (empty: none known), `name`, `also`, `box` (south, west, north, east), `lines` (exact place: latitude, longitude, then differences, degrees x 100000), `source`.
   Read by programs, not checked by hand: some can be wrong.
+- `limits/<x>_<y>.json`: posted speed limits in km/h, in the format of the road files: the name of a line is its limit. Lines are cut at the borders of the cells.
+  `limits.json`: cell -> first 8 characters of the SHA-256 of its file. Only what is recorded somewhere, nothing estimated; the sign at the road counts.
 - `build/`: the scripts that made the files. Data state: December 2026.
 
 **No guarantee.** Roads can be missing, closed, private or wrong. Not for safety decisions, permits or load limits.
@@ -31,5 +33,9 @@ Roads of Alberta, British Columbia and Saskatchewan as small files, one per 0.5 
 
 - `nicknames.json`: most names and their lines are from © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), and the file is available under the
   [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Other names come from the public pages given as `source`.
+
+- `limits/` and `limits.json`: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), extracts by [Geofabrik](https://download.geofabrik.de), with speeds of local roads
+  from the National Road Network (Saskatchewan, [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada)) where OpenStreetMap has none. These files are
+  a database of their own, available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 
 None of these governments or projects endorses this work.
