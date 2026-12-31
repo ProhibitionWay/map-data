@@ -6,6 +6,10 @@ Roads of Alberta, British Columbia and Saskatchewan as small files, one per 0.5 
 - Cell file: `{"v":1,"n":[names],"r":[[name, other name, kind, x0, y0, dx, dy, ...], ...]}`. Coordinates are degrees x 100000,
   then differences. Kind: 1 highway, 2 paved, 3 gravel, 4 minor / lease / resource road. A road belongs to the cell of its first point.
 - Lines are simplified (3 m), and loose road ends within 25 m of another road are tied to it.
+- **Worked-out road numbers:** the Alberta file has no range / township road numbers in some counties (Big Lakes, Woodlands, Greenview and others). There, straight gravel and
+  paved roads within 50 m of a line of the Alberta township survey got their number from that line. Official names are never replaced. Checked: 99.5 % the same as
+  the official numbers where those exist, 99 % the same as OpenStreetMap where they don't. Some can be wrong.
+- `versions.json`: cell -> first 8 characters of the SHA-256 of its road file, so that a program can tell which of its saved files changed.
 - `provinces.json`: map pictures of whole provinces (release files, PMTiles, zoom 0-14), with their road cells and rough outlines.
 - `nicknames.json`: second names of roads (what people call them) next to the legal name, for the Grande Prairie, Peace River and Edson areas and Northeast BC:
   `road` legal name (empty: none known), `name`, `also`, `box` (south, west, north, east), `lines` (exact place: latitude, longitude, then differences, degrees x 100000), `source`.
