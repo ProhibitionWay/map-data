@@ -7,6 +7,9 @@ Roads of Alberta, British Columbia and Saskatchewan as small files, one per 0.5 
   then differences. Kind: 1 highway, 2 paved, 3 gravel, 4 minor / lease / resource road. A road belongs to the cell of its first point.
 - Lines are simplified (3 m), and loose road ends within 25 m of another road are tied to it.
 - `provinces.json`: map pictures of whole provinces (release files, PMTiles, zoom 0-14), with their road cells and rough outlines.
+- `nicknames.json`: second names of roads (what people call them) next to the legal name, for the Grande Prairie, Peace River and Edson areas and Northeast BC:
+  `road` legal name (empty: none known), `name`, `also`, `box` (south, west, north, east), `lines` (exact place: latitude, longitude, then differences, degrees x 100000), `source`.
+  Read by programs, not checked by hand: some can be wrong.
 - `build/`: the scripts that made the files. Data state: December 2026.
 
 **No guarantee.** Roads can be missing, closed, private or wrong. Not for safety decisions, permits or load limits.
@@ -21,5 +24,8 @@ Roads of Alberta, British Columbia and Saskatchewan as small files, one per 0.5 
 
 - The province map pictures (release files) are extracts of the [Protomaps](https://protomaps.com) basemap:
   © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+- `nicknames.json`: most names and their lines are from © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), and the file is available under the
+  [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Other names come from the public pages given as `source`.
 
 None of these governments or projects endorses this work.
