@@ -19,6 +19,8 @@ Roads of Alberta, British Columbia and Saskatchewan as small files, one per 0.5 
 - `oneway/<x>_<y>.json`: which roads are one-way: `{"v":1,"o":[[x0, y0, dx, dy, d], ...]}`. The road of the road file that starts at x0, y0 with this first step is one-way
   along its line (`d` 1) or against it (`d` -1). `oneway.json`: cell -> first 8 characters of the SHA-256 of its file. Where the source is unclear a road is left out (= both ways);
   the signs at the road count.
+- `gaps/<x>_<y>.json`: roads that OpenStreetMap has and the road files above don't, in the format of the road files. `j`: places on a road of the road files where an added road joins it
+  (x, y, ...); `o`: one-way roads as in `oneway/`. `gaps.json`: cell -> first 8 characters of the SHA-256 of its file. Private and closed roads, driveways, winter roads and rough tracks are left out.
 - `build/`: the scripts that made the files. Data state: December 2026.
 
 **No guarantee.** Roads can be missing, closed, private or wrong. Not for safety decisions, permits or load limits.
@@ -41,7 +43,7 @@ Roads of Alberta, British Columbia and Saskatchewan as small files, one per 0.5 
   from the National Road Network (Saskatchewan, [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada)) where OpenStreetMap has none. These files are
   a database of their own, available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 
-- `oneway/` and `oneway.json`: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), extracts by [Geofabrik](https://download.geofabrik.de). These files are
+- `oneway/`, `oneway.json`, `gaps/` and `gaps.json`: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), extracts by [Geofabrik](https://download.geofabrik.de). These files are
   a database of their own, available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 
 None of these governments or projects endorses this work.
