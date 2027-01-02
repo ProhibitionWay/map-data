@@ -23,6 +23,7 @@ Roads of Alberta, British Columbia and Saskatchewan as small files, one per 0.5 
   (x, y, ...); `o`: one-way roads as in `oneway/`. `gaps.json`: cell -> first 8 characters of the SHA-256 of its file. Private and closed roads, driveways, winter roads and rough tracks are left out.
 - `shapes/<x>_<y>.json`: where a road of the road files (or a line of `limits/`) is drawn as straight pieces across a curve, its course from OpenStreetMap:
   `{"v":1,"s":[[x0, y0, dx, dy, xn, yn, then differences], ...]}` for the road that starts at x0, y0 with this first step and ends at xn, yn. Its two ends stay.
+  `h`: `[[x0, y0, dx, dy, a, b, ...], ...]` roads that the OpenStreetMap background map draws itself: the whole road with nothing after the four, else from place a to place b.
   `shapes.json`: cell -> first 8 characters of the SHA-256 of its file.
 - `build/`: the scripts that made the files. Data state: December 2026.
 

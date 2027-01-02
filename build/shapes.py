@@ -5,6 +5,8 @@
 # step and ends at xn, yn runs through these places between its two ends (each step from the one before, the first from x0, y0).
 # The lines of the speed limits get their shapes in the same file: a limit must stay on its road.
 # The ends stay, so the roads hang together as before. In doubt a road keeps its line.
+# "h": [[x0, y0, dx, dy, a, b, ...], ...] the roads the background map draws by itself, which need no line of ours over it: all of the
+# road with nothing after the four, else the pieces from place a to place b of its line (the shaped one, where it has a shape).
 import collections, glob, hashlib, heapq, json, math, os, sys
 from concurrent.futures import ProcessPoolExecutor
 
@@ -50,6 +52,19 @@ class Index:
 
     def off(self, q):
         return min((self.f.off(q, a, b) for a, b in self.g.get((int(q[0]) // B, int(q[1]) // B), ())), default=9e9)
+
+
+def on_map(f, wide, p):
+    """What of a line the background map draws: True = all, else [from, to, ...] places of the line."""
+    parts, all_n, all_ok = [], 0, 0
+    for i, (a, b) in enumerate(zip(p, p[1:])):
+        w = [wide.off(q) <= 30 for q in f.walk([a, b], 15)]
+        all_n += len(w); all_ok += sum(w)
+        if sum(w) < .9 * len(w): continue
+        if parts and parts[-1] == i: parts[-1] = i + 1
+        else: parts += [i, i + 1]
+    if all_n and all_ok >= .9 * all_n: return True
+    return [x for a, b in zip(parts[::2], parts[1::2]) if f.long(p[a:b + 1]) >= 100 for x in (a, b)]
 
 
 def thin(f, p, by):
@@ -192,9 +207,25 @@ def cell(job):
         out.append(v)
         if road: why['shaped'] += 1; why['shaped km'] += long / 1000; most_off.append((round(moved), p[0][1] / 1e5, p[0][0] / 1e5))
         else: why['limit lines shaped'] += 1
+    # Tracks do not count: the background map hardly shows them.
+    wide = Index(f, [(tuple(a), tuple(b)) for _, kind, p in ways if kind != 'track' for a, b in zip(p, p[1:]) if a != b], 30)
+    shaped = {}
+    for v in out:
+        q = [(v[0], v[1])]
+        for i in range(6, len(v), 2): q.append((q[-1][0] + v[i], q[-1][1] + v[i + 1]))
+        shaped[tuple(v[:4])] = q + [(v[4], v[5])]
+    hidden = []
+    for r in data['r']:
+        p = line(r)
+        if len(p) < 2: continue
+        key = (p[0][0], p[0][1], p[1][0] - p[0][0], p[1][1] - p[0][1])
+        h = on_map(f, wide, shaped.get(key, p))
+        if not h: continue
+        hidden.append([*key] if h is True else [*key, *h])
+        why['on the background map' if h is True else 'partly on it'] += 1
     sums = None
-    if out:
-        blob = json.dumps({'v': 1, 's': out}, separators=(',', ':')).encode()
+    if out or hidden:
+        blob = json.dumps({'v': 1, 's': out, 'h': hidden}, separators=(',', ':')).encode()
         open(f'{out_dir}/shapes/{names}.json', 'wb').write(blob)
         sums = hashlib.sha256(blob).hexdigest()[:8]
         why['kB'] += len(blob) / 1000
